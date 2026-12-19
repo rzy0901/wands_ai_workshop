@@ -20,24 +20,25 @@
     { id: "2026",   label: "2026" }
   ];
 
-  // Maps each timeline beat (0..12) to its active milestone index in P02_MILESTONES
+  // Maps each timeline beat (0..13) to its active milestone index in P02_MILESTONES
   const P02_BEAT_TO_MILESTONE = [
     0, // Beat 0:  entry — 2018 & start dot only
-    0, // Beat 1:  2018 — Java, IntelliJ IDEA, Eclipse
-    0, // Beat 2:  2018 — getter/setter + tapcat.gif
-    1, // Beat 3:  约 2020 — VS Code + language icons burst
-    1, // Beat 4:  约 2020 — CSDN + Stack Overflow + Ctrl+C / Ctrl+V
-    1, // Beat 5:  约 2020 — "Talk is cheap. Show me the code."
-    2, // Beat 6:  2022.11 — ChatGPT 横空出世
-    2, // Beat 7:  2022 — ChatGPT + Ctrl+C / Ctrl+V
-    3, // Beat 8:  2023 — GitHub Copilot + Tab
-    4, // Beat 9:  2025 — Cursor + Tab -> Accept
-    5, // Beat 10: 2025 年底 — Claude Code + confused.gif
-    6, // Beat 11: 2026 — ChatGPT, Antigravity, Claude, Kimi, 豆包输入法
-    6  // Beat 12: 2026 — "Code is cheap. Show me the talk (prompt)."
+    0, // Beat 1:  2018 — 黑皮书梗图「年轻人，渴望力量吗」
+    0, // Beat 2:  2018 — Java, IntelliJ IDEA, Eclipse
+    0, // Beat 3:  2018 — getter/setter + tapcat.gif
+    1, // Beat 4:  约 2020 — VS Code + language icons burst
+    1, // Beat 5:  约 2020 — CSDN + Stack Overflow + Ctrl+C / Ctrl+V
+    1, // Beat 6:  约 2020 — "Talk is cheap. Show me the code."
+    2, // Beat 7:  2022.11 — ChatGPT 横空出世
+    2, // Beat 8:  2022 — ChatGPT + Ctrl+C / Ctrl+V
+    3, // Beat 9:  2023 — GitHub Copilot + Tab
+    4, // Beat 10: 2025 — Cursor + Coding Agent Diff -> Accept
+    5, // Beat 11: 2025 年底 — Claude Code + confused.gif
+    6, // Beat 12: 2026 — ChatGPT, Antigravity, Claude, Kimi, 豆包输入法
+    6  // Beat 13: 2026 — "Code is cheap. Show me the talk (prompt)."
   ];
 
-  const P02_MAX_BEAT = 12;
+  const P02_MAX_BEAT = 13;
 
   // Slide metadata (P01 - P18)
   // projNode: -1 (hidden) | 0 (Snatcher 2025-2026) | 1 (COMP 4531 2026 H1) | 2 (Signal Hunter 2026.05-) | 3 (汉末争锋 2026.12.13-)
