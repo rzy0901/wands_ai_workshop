@@ -50,7 +50,7 @@
     { id: "P05", theme: "project",  maxStep: 4, projNode: 0 }, // Snatcher AI showcase: 4 cards
     { id: "P06", theme: "project",  maxStep: 0, projNode: 1 }, // COMP 4531
     { id: "P07", theme: "project",  maxStep: 2, projNode: 2 }, // Signal Hunter: 3 views
-    { id: "P08", theme: "pivot",    maxStep: 0, projNode: -1 }, // Pivot question
+    { id: "P08", theme: "pivot",    maxStep: 1, projNode: -1 }, // Pivot question -> xQc slop prompt reveal!
     { id: "P09", theme: "workflow", maxStep: 1, projNode: -1 }, // Git / GitHub / Overleaf
     { id: "P10", theme: "workflow", maxStep: 0, projNode: -1 }, // Handoff meta-case
     { id: "P11", theme: "workflow", maxStep: 0, projNode: -1 }, // Copy deeplink
@@ -74,6 +74,7 @@
   const snatcherSlideEl = document.getElementById("slide-P05");
   const snatcherCardEls = Array.from(document.querySelectorAll(".p04-card"));
   const shStepEls = Array.from(document.querySelectorAll(".p06-view"));
+  const pivotSlideEl = document.getElementById("slide-P08");
   const gitStepEls = Array.from(document.querySelectorAll(".p08-view"));
   const projTimelineEl = document.getElementById("proj-timeline");
   const projFillEl = document.getElementById("proj-tl-fill");
@@ -137,6 +138,10 @@
       for (let i = 0; i < shStepEls.length; i++) {
         shStepEls[i].classList.toggle("is-active", i === currentStep);
       }
+    }
+
+    if (meta.id === "P08") {
+      pivotSlideEl.dataset.revealed = currentStep >= 1 ? "true" : "false";
     }
 
     if (meta.id === "P09") {

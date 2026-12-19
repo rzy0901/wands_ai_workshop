@@ -1552,19 +1552,127 @@ a.comp-card:hover {
 }
 
 /* ==========================================================================
-   P07: Big Pivot Question
+   P08: Big Pivot Question + xQc "Slop Prompt" Meme Reveal
    ========================================================================== */
+.slide-pivot {
+  gap: 28px;
+}
+
 .pivot-quote {
-  font-size: 94px;
+  font-size: 92px;
   font-weight: 900;
-  line-height: 1.18;
+  line-height: 1.16;
   letter-spacing: -0.025em;
   text-align: center;
   color: var(--text-primary);
+  transition: font-size 0.45s var(--ease-out-expo);
+}
+
+.slide-pivot[data-revealed="true"] .pivot-quote {
+  font-size: 56px;
 }
 
 .pivot-highlight {
   color: var(--accent-blue);
+}
+
+.xqc-reveal {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  align-items: center;
+  gap: 28px;
+  max-width: 960px;
+  width: 100%;
+  padding: 22px 28px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 0 18px 46px rgba(15, 23, 42, 0.12);
+  text-align: left;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-width: 0;
+  transform: translateY(24px) scale(0.95);
+  pointer-events: none;
+  transition: all 0.48s var(--ease-spring);
+}
+
+.slide-pivot[data-revealed="true"] .xqc-reveal {
+  opacity: 1;
+  max-height: 410px;
+  padding-top: 22px;
+  padding-bottom: 22px;
+  border-width: 1.5px;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.xqc-thumb {
+  display: block;
+  width: 230px;
+  height: 330px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-subtle);
+  background: #0f172a;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18);
+  transition: transform 0.2s ease;
+}
+
+.xqc-thumb:hover {
+  transform: scale(1.02);
+}
+
+.xqc-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.xqc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.xqc-tag {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #f3e8ff;
+  border: 1px solid #d8b4fe;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: #6b21a8;
+}
+
+.xqc-quote {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--text-primary);
+}
+
+.xqc-quote .hl-slop {
+  background: #fef3c7;
+  color: #b45309;
+  padding: 1px 8px;
+  border-radius: 8px;
+}
+
+.xqc-sub {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 /* ==========================================================================
