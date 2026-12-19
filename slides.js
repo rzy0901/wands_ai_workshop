@@ -79,6 +79,7 @@
   const projTimelineEl = document.getElementById("proj-timeline");
   const projFillEl = document.getElementById("proj-tl-fill");
   const projNodeEls = Array.from(document.querySelectorAll(".proj-node"));
+  const biliIframeEl = document.getElementById("bili-iframe");
   const themeToggleBtn = document.getElementById("theme-toggle");
   const themeToggleIcon = document.getElementById("theme-toggle-icon");
   const themeToggleLabel = document.getElementById("theme-toggle-label");
@@ -182,6 +183,18 @@
     if (meta.id === "P09") {
       for (let i = 0; i < gitStepEls.length; i++) {
         gitStepEls[i].classList.toggle("is-active", i === currentStep);
+      }
+    }
+
+    // Lazy-load Bilibili iframe only when on P13, and unload when leaving so audio stops automatically
+    if (biliIframeEl) {
+      if (meta.id === "P13") {
+        const targetSrc = biliIframeEl.dataset.src || "";
+        if (targetSrc && biliIframeEl.getAttribute("src") !== targetSrc) {
+          biliIframeEl.setAttribute("src", targetSrc);
+        }
+      } else if (biliIframeEl.getAttribute("src") !== "about:blank") {
+        biliIframeEl.setAttribute("src", "about:blank");
       }
     }
 
