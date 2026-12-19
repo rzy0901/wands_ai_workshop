@@ -210,16 +210,30 @@
               </div>
             </div>
 
-            <!-- Beat 09: 2025 · Cursor, Tab -> Accept -->
+            <!-- Beat 09: 2025 · Cursor, Coding Agent Diff -> Accept -->
             <div class="p02-beat" id="p02-beat-9">
               <div class="beat-row">
                 <div class="icon-stack">
-                  <div class="icon-tile lg"><img src="assets/cursor.png" alt="Cursor"></div>
+                  <div class="icon-tile"><img src="assets/cursor.png" alt="Cursor"></div>
                   <span class="icon-label">Cursor</span>
                 </div>
-                <span class="keycap">Tab</span>
+                <span class="keycap sm">Tab</span>
                 <span class="arrow-sign">→</span>
-                <span class="accept-pill">✓ Accept</span>
+                <span class="accept-pill" style="height: 58px; font-size: 26px; padding: 0 26px;">✓ Accept</span>
+              </div>
+              <div class="cursor-diff-card" aria-label="Cursor Coding Agent Diff 示意">
+                <div class="diff-topbar">
+                  <span class="diff-file"><strong>Cursor Agent</strong> · MainViewModel.kt (+42 -18 · 3 files)</span>
+                  <div class="diff-actions">
+                    <span class="diff-btn reject">Reject</span>
+                    <span class="diff-btn accept">✓ Accept All</span>
+                  </div>
+                </div>
+                <div class="diff-body">
+                  <div class="diff-line del">- val data = legacyScanner.readOnce()</div>
+                  <div class="diff-line add">+ val stream = bleRepository.observePackets()</div>
+                  <div class="diff-line add">+ _uiState.update { it.copy(devices = stream.latest) }</div>
+                </div>
               </div>
             </div>
 
