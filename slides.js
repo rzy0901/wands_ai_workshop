@@ -89,9 +89,8 @@
   function applyMode(mode) {
     const isDark = mode === "dark";
     document.documentElement.dataset.mode = isDark ? "dark" : "light";
-    if (themeToggleIcon && themeToggleLabel) {
+    if (themeToggleIcon) {
       themeToggleIcon.textContent = isDark ? "☀️" : "🌙";
-      themeToggleLabel.textContent = isDark ? "白底模式" : "黑底模式";
     }
     try {
       window.localStorage.setItem("workshop-slide-mode", isDark ? "dark" : "light");
@@ -101,15 +100,10 @@
   function toggleMode() {
     const cur = document.documentElement.dataset.mode === "dark" ? "dark" : "light";
     applyMode(cur === "dark" ? "light" : "dark");
+    if (themeToggleBtn) themeToggleBtn.blur();
   }
 
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      toggleMode();
-      themeToggleBtn.blur();
-    });
-  }
+  window.__TOGGLE_THEME__ = toggleMode;
 
   // Single source of truth state
   let currentSlide = 0; // 0..17 (P01..P18)
