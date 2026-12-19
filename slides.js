@@ -79,6 +79,37 @@
   const projTimelineEl = document.getElementById("proj-timeline");
   const projFillEl = document.getElementById("proj-tl-fill");
   const projNodeEls = Array.from(document.querySelectorAll(".proj-node"));
+  const themeToggleBtn = document.getElementById("theme-toggle");
+  const themeToggleIcon = document.getElementById("theme-toggle-icon");
+  const themeToggleLabel = document.getElementById("theme-toggle-label");
+
+  // ------------------------------------------------------------------------
+  // Light (default) / Dark (Black-Background) Mode Toggle
+  // ------------------------------------------------------------------------
+  function applyMode(mode) {
+    const isDark = mode === "dark";
+    document.documentElement.dataset.mode = isDark ? "dark" : "light";
+    if (themeToggleIcon && themeToggleLabel) {
+      themeToggleIcon.textContent = isDark ? "☀️" : "🌙";
+      themeToggleLabel.textContent = isDark ? "白底模式" : "黑底模式";
+    }
+    try {
+      window.localStorage.setItem("workshop-slide-mode", isDark ? "dark" : "light");
+    } catch (_) {}
+  }
+
+  function toggleMode() {
+    const cur = document.documentElement.dataset.mode === "dark" ? "dark" : "light";
+    applyMode(cur === "dark" ? "light" : "dark");
+  }
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      toggleMode();
+      themeToggleBtn.blur();
+    });
+  }
 
   // Single source of truth state
   let currentSlide = 0; // 0..17 (P01..P18)
@@ -283,6 +314,10 @@
         e.preventDefault();
         toggleFullscreen();
         break;
+      case "KeyT":
+        e.preventDefault();
+        toggleMode();
+        break;
       case "Home":
         e.preventDefault();
         goToSlide(0, 0);
@@ -315,6 +350,13 @@
     goTo: goToSlide
   };
 
+  // Boot (default to pure white light mode unless user toggled dark)
+  try {
+    const saved = window.localStorage.getItem("workshop-slide-mode");
+    applyMode(saved === "dark" ? "dark" : "light");
+  } catch (_) {
+    applyMode("light");
+  }
   fitStage();
   if (!applyHash()) {
     render(false);

@@ -725,6 +725,12 @@ a {
   letter-spacing: 0.02em;
 }
 
+.p01-footer-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .p01-gemini-tag {
   display: inline-flex;
   align-items: center;
@@ -744,6 +750,252 @@ a {
   height: 18px;
   object-fit: contain;
   display: block;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #0f172a;
+  border: 1.5px solid #0f172a;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: #f8fafc;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.theme-toggle-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+}
+
+/* ==========================================================================
+   Dark / Black-Background Projector Mode (html[data-mode="dark"])
+   Default is Pure White; toggle via P01 button or press 'T' on any slide.
+   ========================================================================== */
+html[data-mode="dark"] {
+  --bg-outer: #05060a;
+  --bg-stage: #0b0e17;
+  --bg-card: #131926;
+  --bg-subtle: #111622;
+  --bg-tint: #182032;
+
+  --border-subtle: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.24);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent-blue: #60a5fa;
+  --accent-indigo: #818cf8;
+  --accent-cyan: #22d3ee;
+  --accent-emerald: #34d399;
+  --accent-amber: #fbbf24;
+}
+
+html[data-mode="dark"] .stage {
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72);
+}
+
+html[data-mode="dark"] .stage-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+}
+
+html[data-mode="dark"] .stage[data-theme="intro"] .stage-bg {
+  background:
+    radial-gradient(circle at 18% 16%, rgba(99, 102, 241, 0.22), transparent 46%),
+    radial-gradient(circle at 82% 82%, rgba(56, 189, 248, 0.14), transparent 48%),
+    #0b0e17;
+}
+
+html[data-mode="dark"] .stage[data-theme="project"] .stage-bg {
+  background:
+    radial-gradient(circle at 84% 16%, rgba(34, 211, 238, 0.16), transparent 46%),
+    #0b0e17;
+}
+
+html[data-mode="dark"] .stage[data-theme="pivot"] .stage-bg {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.14), transparent 52%),
+    #0b0e17;
+}
+
+html[data-mode="dark"] .stage[data-theme="workflow"] .stage-bg {
+  background:
+    radial-gradient(circle at 16% 18%, rgba(52, 211, 153, 0.14), transparent 46%),
+    radial-gradient(circle at 84% 82%, rgba(129, 140, 248, 0.16), transparent 48%),
+    #0b0e17;
+}
+
+html[data-mode="dark"] .stage[data-theme="rts"] .stage-bg,
+html[data-mode="dark"] .stage[data-theme="finale"] .stage-bg {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(245, 158, 11, 0.18), transparent 48%),
+    radial-gradient(circle at 16% 84%, rgba(239, 68, 68, 0.14), transparent 48%),
+    #0b0e17;
+}
+
+html[data-mode="dark"] .slide-counter {
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(248, 250, 252, 0.62);
+}
+
+html[data-mode="dark"] .p01-logos {
+  padding: 10px 24px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+html[data-mode="dark"] .p01-pill,
+html[data-mode="dark"] .p01-gemini-tag,
+html[data-mode="dark"] .link-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+}
+
+html[data-mode="dark"] .link-pill:hover,
+html[data-mode="dark"] .p01-pill:hover {
+  background: rgba(96, 165, 250, 0.18);
+  border-color: #60a5fa;
+}
+
+html[data-mode="dark"] .link-pill img {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+html[data-mode="dark"] .theme-toggle-btn {
+  background: #f8fafc;
+  border-color: #f8fafc;
+  color: #0f172a;
+}
+
+html[data-mode="dark"] .icon-tile {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+html[data-mode="dark"] .keycap {
+  background: linear-gradient(180deg, #273147 0%, #171e2e 100%);
+  border-color: rgba(255, 255, 255, 0.22);
+  border-bottom-color: #090d16;
+  color: #f8fafc;
+}
+
+html[data-mode="dark"] .code-chip,
+html[data-mode="dark"] .ghost-code,
+html[data-mode="dark"] .preview-tag,
+html[data-mode="dark"] .p01-metaphor,
+html[data-mode="dark"] .p04-card,
+html[data-mode="dark"] .comp-card,
+html[data-mode="dark"] .doc-card,
+html[data-mode="dark"] .chat-box,
+html[data-mode="dark"] .triad-item,
+html[data-mode="dark"] .game-clip-card,
+html[data-mode="dark"] .demo-card,
+html[data-mode="dark"] .ratio-card,
+html[data-mode="dark"] .xqc-reveal,
+html[data-mode="dark"] .cursor-diff-card {
+  background: #131926;
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #f8fafc;
+}
+
+html[data-mode="dark"] .diff-topbar {
+  background: #1b2335;
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-mode="dark"] .diff-line.del {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+}
+
+html[data-mode="dark"] .diff-line.add {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+}
+
+html[data-mode="dark"] .p04-card-body,
+html[data-mode="dark"] .comp-card-foot,
+html[data-mode="dark"] .game-clip-cap,
+html[data-mode="dark"] .demo-card-body {
+  background: #131926;
+  color: #f8fafc;
+}
+
+html[data-mode="dark"] .p04-ai-tag,
+html[data-mode="dark"] .voice-pill,
+html[data-mode="dark"] .rule-pill {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #bae6fd;
+}
+
+html[data-mode="dark"] .rule-pill code {
+  background: rgba(15, 23, 42, 0.85);
+  color: #7dd3fc;
+}
+
+html[data-mode="dark"] .hitl-pill,
+html[data-mode="dark"] .launch-badge {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.42);
+  color: #a7f3d0;
+}
+
+html[data-mode="dark"] .game-tag,
+html[data-mode="dark"] .wall-badge,
+html[data-mode="dark"] .easter-egg-pill,
+html[data-mode="dark"] .ratio-card.hard {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(251, 191, 36, 0.4);
+  color: #fde68a;
+}
+
+html[data-mode="dark"] .ratio-card.hard .ratio-num,
+html[data-mode="dark"] .ratio-card.hard .ratio-sub {
+  color: #fde68a;
+}
+
+html[data-mode="dark"] .keyword-pill {
+  background: rgba(96, 165, 250, 0.12);
+  border-color: #60a5fa;
+  color: #dbeafe;
+}
+
+html[data-mode="dark"] .quote-hero {
+  color: #f8fafc;
+}
+
+html[data-mode="dark"] .timeline-track,
+html[data-mode="dark"] .proj-tl-track {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+html[data-mode="dark"] .tl-dot,
+html[data-mode="dark"] .proj-dot {
+  background: #1e293b;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+html[data-mode="dark"] .tl-node.is-current .tl-dot,
+html[data-mode="dark"] .proj-node.is-current .proj-dot {
+  background: #ffffff;
+  border-color: #38bdf8;
+}
+
+html[data-mode="dark"] .p01-note {
+  color: #94a3b8;
 }
 
 /* ==========================================================================
