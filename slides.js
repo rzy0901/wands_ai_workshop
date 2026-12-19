@@ -107,8 +107,18 @@
       slideEls[i].classList.toggle("is-active", i === currentSlide);
     }
 
-    // Slide number visible on ALL slides (P01 / 18 .. P18 / 18)
-    counterEl.textContent = meta.id + " / " + String(SLIDE_META.length).padStart(2, "0");
+    // Unique sequential page number for EVERY screen state (no two steps share a number)
+    let totalPages = 0;
+    let currentPage = 0;
+    for (let i = 0; i < SLIDE_META.length; i++) {
+      const span = SLIDE_META[i].maxStep + 1;
+      if (i < currentSlide) {
+        currentPage += span;
+      }
+      totalPages += span;
+    }
+    currentPage += currentStep + 1;
+    counterEl.textContent = String(currentPage).padStart(2, "0") + " / " + String(totalPages).padStart(2, "0");
 
     // Unified Project Timeline Ribbon
     const showProj = meta.projNode >= 0;
