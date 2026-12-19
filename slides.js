@@ -13,8 +13,8 @@
   const P02_MILESTONES = [
     { id: "2018",   label: "2018" },
     { id: "2020",   label: "约 2020" },
-    { id: "2021",   label: "2021" },
     { id: "2022",   label: "2022" },
+    { id: "2023",   label: "2023" },
     { id: "2025",   label: "2025" },
     { id: "2025e",  label: "2025 底" },
     { id: "2026",   label: "2026" }
@@ -28,9 +28,9 @@
     1, // Beat 3:  约 2020 — VS Code + language icons burst
     1, // Beat 4:  约 2020 — CSDN + Stack Overflow + Ctrl+C / Ctrl+V
     1, // Beat 5:  约 2020 — "Talk is cheap. Show me the code."
-    2, // Beat 6:  2021 — GitHub Copilot + Tab
-    3, // Beat 7:  2022.11 — ChatGPT 横空出世
-    3, // Beat 8:  2022 — ChatGPT + Ctrl+C / Ctrl+V
+    2, // Beat 6:  2022.11 — ChatGPT 横空出世
+    2, // Beat 7:  2022 — ChatGPT + Ctrl+C / Ctrl+V
+    3, // Beat 8:  2023 — GitHub Copilot + Tab
     4, // Beat 9:  2025 — Cursor + Tab -> Accept
     5, // Beat 10: 2025 年底 — Claude Code + confused.gif
     6, // Beat 11: 2026 — ChatGPT, Antigravity, Claude, Kimi, 豆包输入法
