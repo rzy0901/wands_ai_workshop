@@ -673,6 +673,62 @@ a {
   font-weight: 800;
 }
 
+.p02-metaphor {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.metaphor-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 28px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1.5px solid var(--border-subtle);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+  text-align: left;
+}
+
+.metaphor-card.brick {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.metaphor-card.jade {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+}
+
+.metaphor-emoji {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.metaphor-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.metaphor-sub {
+  margin-top: 3px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+html[data-mode="dark"] .metaphor-card.brick {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(248, 113, 113, 0.36);
+}
+
+html[data-mode="dark"] .metaphor-card.jade {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(52, 211, 153, 0.4);
+}
+
 .p01-metaphor {
   display: inline-flex;
   align-items: center;
