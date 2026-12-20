@@ -2490,7 +2490,7 @@ a.comp-card:hover {
   overflow: hidden;
   border: 2px solid var(--border-subtle);
   box-shadow: 0 20px 52px rgba(15, 23, 42, 0.16);
-  background: #0f172a url("assets/showcase/rts-chibi.webp") center/cover no-repeat;
+  background: #0f172a url("assets/showcase/chibi-cover-16x9.jpg") center/cover no-repeat;
 }
 
 .bili-stage iframe {
