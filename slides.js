@@ -199,9 +199,7 @@
     }
 
     if (syncHash !== false) {
-      const targetHash = currentStep > 0
-        ? "#" + meta.id + "-" + currentStep
-        : "#" + meta.id;
+      const targetHash = "#" + String(currentPage).padStart(2, "0");
       if (window.location.hash !== targetHash) {
         try {
           window.history.replaceState(null, "", targetHash);
@@ -282,7 +280,26 @@
   function applyHash() {
     const raw = (window.location.hash || "").replace(/^#/, "").trim().toUpperCase();
     if (!raw) return false;
-    const match = raw.match(/^P?(\d{1,2})(?:-(\d+))?$/);
+
+    // 1. Direct sequential page number (#01 .. #38) — matches bottom-right counter 1-to-1!
+    const pageMatch = raw.match(/^(\d{1,2})$/);
+    if (pageMatch) {
+      let targetPage = parseInt(pageMatch[1], 10);
+      let acc = 0;
+      for (let i = 0; i < SLIDE_META.length; i++) {
+        const span = SLIDE_META[i].maxStep + 1;
+        if (targetPage >= acc + 1 && targetPage <= acc + span) {
+          currentSlide = i;
+          currentStep = targetPage - acc - 1;
+          render(false);
+          return true;
+        }
+        acc += span;
+      }
+    }
+
+    // 2. Backwards-compatible section hash (#P03-7, #P08)
+    const match = raw.match(/^P(\d{1,2})(?:-(\d+))?$/);
     if (!match) return false;
     const slideNum = parseInt(match[1], 10);
     const stepNum = match[2] ? parseInt(match[2], 10) : 0;
